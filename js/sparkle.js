@@ -27,3 +27,28 @@ document.addEventListener('mousemove',function(e){
 });
 document.addEventListener('mouseleave',function(){var el=document.getElementById('glowCursor');if(el)el.style.display='none'});
 })();
+
+/* Start the observatory even when Butterfly swaps pages through PJAX. */
+(function () {
+  function loadScript(src, callback) {
+    var existing = document.querySelector('script[src="' + src + '"]');
+    if (existing) {
+      callback();
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = src;
+    script.onload = callback;
+    document.body.appendChild(script);
+  }
+
+  function bootObservatory() {
+    if (!document.getElementById('riscv-observatory')) return;
+    loadScript('/js/rv32i.js', function () {
+      loadScript('/js/riscv-observatory.js', function () {});
+    });
+  }
+
+  bootObservatory();
+  document.addEventListener('pjax:complete', bootObservatory);
+}());

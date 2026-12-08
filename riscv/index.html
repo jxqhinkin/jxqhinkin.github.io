@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>RISC-V Observatory | HINKIN's BLOG</title><meta name="author" content="HINKIN"><meta name="copyright" content="HINKIN"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#FFF5F0"><meta name="description" content="RV32I &#x2F;&#x2F; HINKIN CPU       RISC-V 指令观测站       每条指令独立完成一次取指、译码、执行、访存和写回；下一条指令完成后，再从 IF 重新开始。这里是单周期硬件的讲解动画，不做指令重叠。                        LOADING TRACE                 ▶ 播放     下一阶段">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RISC-V Observatory">
+<meta property="og:url" content="https://jxqhinkin.github.io/riscv/index.html">
+<meta property="og:site_name" content="HINKIN&#39;s BLOG">
+<meta property="og:description" content="RV32I &#x2F;&#x2F; HINKIN CPU       RISC-V 指令观测站       每条指令独立完成一次取指、译码、执行、访存和写回；下一条指令完成后，再从 IF 重新开始。这里是单周期硬件的讲解动画，不做指令重叠。                        LOADING TRACE                 ▶ 播放     下一阶段">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jxqhinkin.github.io/img/avatar.svg">
+<meta property="article:published_time" content="2026-09-30T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-10-01T14:36:05.330Z">
+<meta property="article:author" content="HINKIN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jxqhinkin.github.io/img/avatar.svg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://jxqhinkin.github.io/riscv/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1a2e')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#FFF5F0')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'RISC-V Observatory',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/claude-pixel.css"><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script><meta name="generator" content="Hexo 8.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.svg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">9</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/lab/"><i class="fa-fw fas fa-flask"></i><span> Lab</span></a></div><div class="menus_item"><a class="site-page" href="/think/"><i class="fa-fw fas fa-lightbulb"></i><span> Think</span></a></div><div class="menus_item"><a class="site-page" href="/videos/"><i class="fa-fw fas fa-video"></i><span> 视频</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-camera-retro"></i><span> 摄影</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page type-page" id="body-wrap"><header class="not-home-page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">HINKIN's BLOG</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/lab/"><i class="fa-fw fas fa-flask"></i><span> Lab</span></a></div><div class="menus_item"><a class="site-page" href="/think/"><i class="fa-fw fas fa-lightbulb"></i><span> Think</span></a></div><div class="menus_item"><a class="site-page" href="/videos/"><i class="fa-fw fas fa-video"></i><span> 视频</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-camera-retro"></i><span> 摄影</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">RISC-V Observatory</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><link rel="stylesheet" href="/css/riscv-observatory.css">
+
+<div class="rv-observatory" id="riscv-observatory" data-trace-src="/riscv/trace.json">
+  <div class="rv-hero">
+    <div>
+      <div class="rv-kicker">RV32I // HINKIN CPU</div>
+      <h2>RISC-V 指令观测站</h2>
+      <p>每条指令独立完成一次取指、译码、执行、访存和写回；下一条指令完成后，再从 IF 重新开始。这里是单周期硬件的讲解动画，不做指令重叠。</p>
+    </div>
+    <div class="rv-status" aria-live="polite">
+      <span class="rv-status-dot"></span>
+      <span id="rv-status">LOADING TRACE</span>
+    </div>
+  </div>
+
+  <div class="rv-controls">
+    <button type="button" class="rv-button rv-button-primary" id="rv-play">▶ 播放</button>
+    <button type="button" class="rv-button" id="rv-step">下一阶段</button>
+    <button type="button" class="rv-button" id="rv-next-instruction">下一条指令</button>
+    <button type="button" class="rv-button" id="rv-reset">复位</button>
+    <label class="rv-speed">每阶段 <input id="rv-speed" type="range" min="500" max="2400" step="100" value="1000"><span id="rv-speed-label">1000ms</span></label>
+  </div>
+
+  <section class="rv-panel rv-assembler-panel">
+    <div class="rv-panel-heading">
+      <div><span class="rv-panel-label">ASSEMBLY CONSOLE</span><h3>输入你的汇编</h3></div>
+      <span class="rv-source">RV32I + labels</span>
+    </div>
+    <label class="rv-assembly-label" for="rv-assembly">每行一条指令；支持 x0–x31、ABI 寄存器名、标签、# 注释，以及 li / mv / nop / j</label>
+    <textarea id="rv-assembly" class="rv-assembly-editor" spellcheck="false" aria-label="自定义 RV32I 汇编">addi x1, x0, 3
+addi x2, x0, 4
+add x3, x1, x2
+sw x3, 0(x0)
+lw x4, 0(x0)
+addi x5, x4, 1
+ebreak</textarea>
+    <div class="rv-assembly-actions">
+      <button type="button" class="rv-button rv-button-primary" id="rv-assembly-run">装载并执行</button>
+      <button type="button" class="rv-button" id="rv-assembly-example">恢复示例</button>
+      <span id="rv-assembly-status" class="rv-assembly-status" aria-live="polite">修改后点击“装载并执行”</span>
+    </div>
+  </section>
+
+  <div class="rv-dashboard">
+    <section class="rv-panel rv-panel-wide">
+      <div class="rv-panel-heading">
+        <div><span class="rv-panel-label">DATA PATH</span><h3>数据通路</h3></div>
+        <div class="rv-cycle">CYCLE <strong id="rv-cycle">000</strong></div>
+      </div>
+      <div class="rv-instruction-banner">
+        <span>NOW EXECUTING</span>
+        <code id="rv-instruction">addi x1, x0, 3</code>
+        <strong id="rv-op">ADDI</strong>
+      </div>
+      <div class="rv-hardware-figure" aria-label="RISC-V 单周期硬件数据通路">
+        <svg class="rv-hardware-svg" viewBox="0 0 1270 390" role="img">
+          <defs>
+            <marker id="rv-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z"></path></marker>
+            <filter id="rv-glow"><feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+          </defs>
+          <g class="rv-wire-layer">
+            <path class="rv-wire" d="M150 115 H190"></path>
+            <path class="rv-wire" d="M335 115 H380"></path>
+            <path class="rv-wire" d="M500 115 H545"></path>
+            <path class="rv-wire" d="M695 105 H760"></path>
+            <path class="rv-wire" d="M695 265 H730 V145 H760"></path>
+            <path class="rv-wire" d="M895 105 H940"></path>
+            <path class="rv-wire" d="M1085 105 H1120"></path>
+            <path class="rv-wire" d="M1185 145 V230"></path>
+            <path class="rv-wire" d="M1120 262 H700 V155 H620"></path>
+            <path class="rv-control-wire" d="M435 230 V175"></path>
+            <path class="rv-control-wire" d="M495 230 V175"></path>
+            <path class="rv-control-wire" d="M820 230 V145"></path>
+            <path class="rv-control-wire" d="M895 262 H900 V145"></path>
+            <path class="rv-control-wire" d="M940 262 C850 350 260 350 90 155 V150"></path>
+            <text class="rv-wire-label" x="155" y="105">instruction</text>
+            <text class="rv-wire-label" x="705" y="94">operand A / result</text>
+            <text class="rv-wire-label" x="1090" y="94">load data</text>
+            <text class="rv-wire-label" x="970" y="350">branch target → PC</text>
+            <text class="rv-control-label" x="385" y="215">control</text>
+          </g>
+          <g class="rv-hw-block" data-node="pc" transform="translate(30 80)">
+            <rect width="120" height="70" rx="10"></rect><text class="rv-hw-name" x="60" y="28">PC</text><text class="rv-hw-sub" x="60" y="49">Program Counter</text><text class="rv-hw-value" id="rv-pc" x="60" y="64">0x0000</text>
+          </g>
+          <g class="rv-hw-block" data-node="imem" transform="translate(190 80)">
+            <rect width="145" height="70" rx="10"></rect><text class="rv-hw-name" x="72" y="28">IMEM</text><text class="rv-hw-sub" x="72" y="49">Instruction Memory</text><text class="rv-hw-value" x="72" y="64">32-bit</text>
+          </g>
+          <g class="rv-hw-block" data-node="ifid" transform="translate(380 80)">
+            <rect width="120" height="70" rx="10"></rect><text class="rv-hw-name" x="60" y="28">DECODE BUS</text><text class="rv-hw-sub" x="60" y="49">instruction fields</text><text class="rv-hw-value" x="60" y="64">valid</text>
+          </g>
+          <g class="rv-hw-block" data-node="regs" transform="translate(545 55)">
+            <rect width="150" height="100" rx="10"></rect><text class="rv-hw-name" x="75" y="28">REGFILE</text><text class="rv-hw-sub" x="75" y="49">x0 — x31 · 2R / 1W</text><text class="rv-hw-value" id="rv-reg-flow" x="75" y="73">read / wait</text><text class="rv-hw-sub" x="75" y="89">register file</text>
+          </g>
+          <g class="rv-hw-block" data-node="control" transform="translate(375 230)">
+            <rect width="120" height="70" rx="10"></rect><text class="rv-hw-name" x="60" y="28">CONTROL</text><text class="rv-hw-sub" x="60" y="49">opcode decode</text><text class="rv-hw-value" x="60" y="64">signals</text>
+          </g>
+          <g class="rv-hw-block" data-node="immgen" transform="translate(545 230)">
+            <rect width="150" height="70" rx="10"></rect><text class="rv-hw-name" x="75" y="28">IMM GEN</text><text class="rv-hw-sub" x="75" y="49">sign extension</text><text class="rv-hw-value" x="75" y="64">I / S / B</text>
+          </g>
+          <g class="rv-hw-block" data-node="alu" transform="translate(760 65)">
+            <rect width="135" height="80" rx="10"></rect><text class="rv-hw-name" x="67" y="29">ALU</text><text class="rv-hw-sub" x="67" y="50">arithmetic logic</text><text class="rv-hw-value" id="rv-alu" x="67" y="68">WAIT</text>
+          </g>
+          <g class="rv-hw-block" data-node="aluctrl" transform="translate(760 230)">
+            <rect width="135" height="65" rx="10"></rect><text class="rv-hw-name" x="67" y="28">ALU CTRL</text><text class="rv-hw-sub" x="67" y="48">operation select</text>
+          </g>
+          <g class="rv-hw-block" data-node="mem" transform="translate(940 65)">
+            <rect width="145" height="80" rx="10"></rect><text class="rv-hw-name" x="72" y="29">DATA MEM</text><text class="rv-hw-sub" x="72" y="50">load / store</text><text class="rv-hw-value" id="rv-mem" x="72" y="68">IDLE</text>
+          </g>
+          <g class="rv-hw-block" data-node="memwb" transform="translate(1120 65)">
+            <rect width="130" height="80" rx="10"></rect><text class="rv-hw-name" x="65" y="29">RESULT BUS</text><text class="rv-hw-sub" x="65" y="50">ALU / memory result</text><text class="rv-hw-value" x="65" y="68">select</text>
+          </g>
+          <g class="rv-hw-block" data-node="wbmux" transform="translate(1120 230)">
+            <rect width="130" height="65" rx="10"></rect><text class="rv-hw-name" x="65" y="28">WB MUX</text><text class="rv-hw-sub" x="65" y="48">ALU / MEM</text><text class="rv-hw-value" id="rv-wb" x="65" y="61">—</text>
+          </g>
+          <g class="rv-hw-block" data-node="branch" transform="translate(940 230)">
+            <rect width="135" height="65" rx="10"></rect><text class="rv-hw-name" x="67" y="28">BRANCH</text><text class="rv-hw-sub" x="67" y="48">compare / target</text>
+          </g>
+          <g id="rv-data-trail" aria-hidden="true">
+            <circle class="rv-token-ghost" r="6"></circle>
+            <circle class="rv-token-ghost" r="5"></circle>
+            <circle class="rv-token-ghost" r="4"></circle>
+          </g>
+          <g id="rv-bubbles" aria-hidden="true"></g>
+          <g id="rv-data-token" class="rv-data-token" transform="translate(90 115)">
+            <circle r="8"></circle><text id="rv-token-label" x="14" y="4">addi</text>
+          </g>
+        </svg>
+      </div>
+      <div class="rv-bus-readout"><span class="rv-bus-led"></span><span id="rv-bus">等待数据流动…</span></div>
+    </section>
+    <section class="rv-panel rv-panel-pipeline">
+      <div class="rv-panel-heading">
+        <div><span class="rv-panel-label">SINGLE-CYCLE</span><h3>单周期执行阶段</h3></div>
+        <span class="rv-chip" id="rv-stage">IF</span>
+      </div>
+      <div class="rv-stage-grid" id="rv-stage-grid">
+        <div class="rv-stage-cell is-current"><span>IF</span><strong>addi x1,x0,3</strong></div>
+        <div class="rv-stage-cell"><span>ID</span><strong>—</strong></div>
+        <div class="rv-stage-cell"><span>EX</span><strong>—</strong></div>
+        <div class="rv-stage-cell"><span>MEM</span><strong>—</strong></div>
+        <div class="rv-stage-cell"><span>WB</span><strong>—</strong></div>
+      </div>
+      <div class="rv-current-instruction">
+        <span>当前指令</span>
+        <code id="rv-instruction-detail">addi x1, x0, 3</code>
+        <p id="rv-note">把常数 3 写入 x1</p>
+        <div class="rv-phase-track" id="rv-phase-track">
+          <div class="rv-phase-step is-current"><span>01</span><strong>IF</strong><small>取指</small></div>
+          <div class="rv-phase-step"><span>02</span><strong>ID</strong><small>译码</small></div>
+          <div class="rv-phase-step"><span>03</span><strong>EX</strong><small>执行</small></div>
+          <div class="rv-phase-step"><span>04</span><strong>MEM</strong><small>访存</small></div>
+          <div class="rv-phase-step"><span>05</span><strong>WB</strong><small>写回</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="rv-panel rv-panel-registers">
+      <div class="rv-panel-heading">
+        <div><span class="rv-panel-label">REGISTER FILE</span><h3>寄存器</h3></div>
+        <span class="rv-chip">x0 — x31</span>
+      </div>
+      <div class="rv-register-grid" id="rv-registers"></div>
+    </section>
+    <section class="rv-panel rv-panel-log">
+      <div class="rv-panel-heading">
+        <div><span class="rv-panel-label">TRACE LOG</span><h3>执行记录</h3></div>
+        <span class="rv-source" id="rv-source">demo</span>
+      </div>
+      <div class="rv-log-caption">当前指令的完整过程</div>
+      <div class="rv-trace-log" id="rv-log" aria-live="polite"></div>
+      <div class="rv-log-caption">已提交指令</div>
+      <div class="rv-commit-log" id="rv-commit-log" aria-live="polite"></div>
+      <div class="rv-stats">
+        <div><span>指令数</span><strong id="rv-instruction-count">—</strong></div>
+        <div><span>当前 PC</span><strong id="rv-current-pc">—</strong></div>
+        <div><span>架构</span><strong>RV32I</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="rv-footer-note">
+    <span>实验记录：</span>这里由一个轻量 RV32I 浏览器解释器实际执行程序，再把每条指令按单周期阶段送进动画。语义参考 <a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html" target="_blank" rel="noopener">RV32I 规范</a>，架构参考 <a href="https://github.com/riscv-software-src/riscv-isa-sim" target="_blank" rel="noopener">Spike</a>。
+  </div>
+</div>
+
+<script src="/js/rv32i.js"></script>
+<script src="/js/riscv-observatory.js"></script>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.svg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">HINKIN</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">9</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/jxqhinkin" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/echoes-in-the-can/" title="罐头里的回响：一个读不下去网文的人，想和你聊聊《十日终焉》">罐头里的回响：一个读不下去网文的人，想和你聊聊《十日终焉》</a><time datetime="2026-12-08T03:19:41.000Z" title="Created 2026-12-08 11:19:41">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/11/ComfyUI-SD1.5-6GB-local-deploy/" title="6GB 显存本地部署 ComfyUI + SD 1.5 + 动画生成全记录">6GB 显存本地部署 ComfyUI + SD 1.5 + 动画生成全记录</a><time datetime="2026-08-10T16:00:00.000Z" title="Created 2026-08-11 00:00:00">2026-08-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/06/07/Try-This-Summer/" title="Try This Summer">Try This Summer</a><time datetime="2026-06-07T05:30:07.000Z" title="Created 2026-06-07 13:30:07">2026-06-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/17/New-Life/" title="New-Life">New-Life</a><time datetime="2026-04-17T10:24:27.000Z" title="Created 2026-04-17 18:24:27">2026-04-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/06/Sleep-matters/" title="Sleep matters">Sleep matters</a><time datetime="2026-03-06T12:24:54.000Z" title="Created 2026-03-06 20:24:54">2026-03-06</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>Categories</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E9%98%85%E8%AF%BB/"><span class="card-category-list-name">阅读</span><span class="card-category-list-count">1</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/Stable-Diffusion/" style="font-size: 1.1em; color: #999">Stable Diffusion</a> <a href="/tags/ComfyUI/" style="font-size: 1.1em; color: #999">ComfyUI</a> <a href="/tags/%E9%83%A8%E7%BD%B2/" style="font-size: 1.1em; color: #999">部署</a> <a href="/tags/%E7%BD%91%E6%96%87/" style="font-size: 1.1em; color: #999">网文</a> <a href="/tags/AI/" style="font-size: 1.1em; color: #999">AI</a> <a href="/tags/%E5%8D%81%E6%97%A5%E7%BB%88%E7%84%89/" style="font-size: 1.1em; color: #999">十日终焉</a> <a href="/tags/AnimateDiff/" style="font-size: 1.1em; color: #999">AnimateDiff</a> <a href="/tags/AI-%E5%86%99%E4%BD%9C/" style="font-size: 1.1em; color: #999">AI 写作</a> <a href="/tags/%E6%96%87%E5%AD%A6%E6%89%B9%E8%AF%84/" style="font-size: 1.1em; color: #999">文学批评</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/08/">
+            <span class="card-archive-list-date">
+              August 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/06/">
+            <span class="card-archive-list-date">
+              June 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/04/">
+            <span class="card-archive-list-date">
+              April 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/03/">
+            <span class="card-archive-list-date">
+              March 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">8</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-08T03:21:41.125Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By HINKIN</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"></div><script src="/js/sakura.js"></script><script src="/js/sparkle.js"></script><script id="canvas_nest" defer="defer" color="255,107,107" opacity="0.5" zIndex="-1" count="66" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
